@@ -26,28 +26,6 @@ Configure FIM on critical Linux directories
 Configure Active Response to auto-execute firewall-drop on confirmed threats
 Validate all integrations via controlled simulated attacks (EICAR test file, file modifications)
 
-
-🏗️ Architecture
-                ┌─────────────────────────┐
-                │   Wazuh Dashboard (UI)  │
-                └────────────┬────────────┘
-                             │
-                ┌────────────▼────────────┐
-                │   Wazuh Indexer (OS)    │
-                └────────────┬────────────┘
-                             │
-                ┌────────────▼────────────┐
-                │      Wazuh Manager      │◄──── VirusTotal API
-                │  (Docker, single-node)  │◄──── AlienVault OTX API
-                │                         │◄──── MITRE ATT&CK DB
-                └────────────┬────────────┘
-                             │ (agent comms)
-                ┌────────────▼────────────┐
-                │   Wazuh Agent: jupiter   │
-                │   (Kali Linux 2026.2)   │
-                │  FIM · Active Response  │
-                └─────────────────────────┘
-
 ⚙️ Tech Stack
 
 SIEM Platform: Wazuh v4.14.0
